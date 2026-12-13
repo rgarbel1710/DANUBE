@@ -8,7 +8,10 @@ config_ssh(){
 
     if [ ! -d /home/${USUARIO}/.ssh ]; then
         mkdir /home/${USUARIO}/.ssh
-        cat /root/datos/id_rsa.pub >> /home/${USUARIO}/.ssh/authorized_keys
+        # solo copia la clave si existe (si no, el arranque se paraba aqui)
+        if [ -f /root/datos/id_rsa.pub ]; then
+            cat /root/datos/id_rsa.pub >> /home/${USUARIO}/.ssh/authorized_keys
+        fi
     fi
 
     # /etc/init.d/ssh start &

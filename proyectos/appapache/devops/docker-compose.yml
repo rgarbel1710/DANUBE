@@ -1,3 +1,4 @@
+name: roci-apache
 services:
   apache:
     build:
