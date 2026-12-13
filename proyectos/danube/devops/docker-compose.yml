@@ -1,0 +1,30 @@
+name: roci-danube
+services:
+  db:
+    build:
+      context: ${CONTEXTO}
+      dockerfile: ./dockerfiles/postgres/Dockerfile
+    image: rocigb/postgres:latest
+    container_name: ctdb
+    env_file:
+      - ./.env
+    environment:
+      - PUERTOS=22 5432
+    volumes:
+      - ./logs:/root/logs
+      - pgdata:/var/lib/postgresql/data
+    privileged: true
+    restart: unless-stopped
+    networks:
+      backend:
+        ipv4_address: 172.31.20.20
+
+networks:
+  backend:
+    internal: true
+    ipam:
+      config:
+        - subnet: 172.31.20.0/24
+
+volumes:
+  pgdata:
