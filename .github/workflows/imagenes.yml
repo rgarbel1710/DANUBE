@@ -1,0 +1,30 @@
+name: Construir y subir imagenes
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  imagenes:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar el codigo
+        uses: actions/checkout@v4
+
+      - name: Entrar en Docker Hub
+        run: echo "${{ secrets.DOCKERHUB_TOKEN }}" | docker login -u "${{ secrets.DOCKERHUB_USUARIO }}" --password-stdin
+
+      - name: Construir las capas en orden (de abajo arriba)
+        run: |
+          docker build -t rocigb/ubuntubase:latest -f dockerfiles/base/Dockerfile .
+          docker build -t rocigb/ciberseguridad:latest -f dockerfiles/ciberseguridad/Dockerfile .
+          docker build -t rocigb/nginx:latest -f dockerfiles/nginx/Dockerfile .
+          docker build -t rocigb/postgres:latest -f dockerfiles/postgres/Dockerfile .
+          docker build -t rocigb/api:latest -f dockerfiles/api/Dockerfile .
+          docker build -t rocigb/danube-web:latest -f proyectos/danube/web/Dockerfile .
+
+      - name: Subir a Docker Hub
+        run: |
+          for i in ubuntubase ciberseguridad nginx postgres api danube-web; do
+            docker push rocigb/$i:latest
+          done
