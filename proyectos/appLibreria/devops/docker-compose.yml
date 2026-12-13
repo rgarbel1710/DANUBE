@@ -1,0 +1,23 @@
+services:
+  jose:
+    build:
+      context: ${CONTEXTO}
+      dockerfile: ./dockerfiles/base/Dockerfile
+    container_name: servabase
+    image: rocigb/ubuntubase:latest
+    env_file:
+      - ./.env
+    ports:
+      - "2222:22"
+    volumes:
+      - ./logs:/root/logs
+    networks:
+      netbase:
+        ipv4_address: ${IP}
+
+networks:
+  netbase:
+    ipam:
+      driver: default
+      config:
+        - subnet: ${SUBNET}

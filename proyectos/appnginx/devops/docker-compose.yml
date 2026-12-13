@@ -1,0 +1,27 @@
+services:
+  nginx:
+    build:
+      context: ${CONTEXTO}
+      dockerfile: ./dockerfiles/nginx/Dockerfile
+      args:
+        - RUTA=dockerfiles/nginx
+    image: rocigb/nginx:latest
+    container_name: ctnginx
+    env_file:
+      - ./.env
+    ports:
+      - "8081:80"       # web: puerto 8081 del servidor -> 80 del contenedor
+      - "2224:22"       # SSH
+    volumes:
+      - ./logs:/root/logs
+      - ../web:/var/www/html     # tu web entra en la carpeta de nginx
+    privileged: true
+    networks:
+      netnginx:
+        ipv4_address: ${IP}
+
+networks:
+  netnginx:
+    ipam:
+      config:
+        - subnet: ${SUBNET}

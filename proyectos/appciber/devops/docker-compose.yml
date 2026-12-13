@@ -1,0 +1,25 @@
+services:
+  ciber:
+    build:
+      context: ${CONTEXTO}
+      dockerfile: ./dockerfiles/ciberseguridad/Dockerfile
+      args:
+        - RUTA=dockerfiles/ciberseguridad
+    image: rocigb/ciberseguridad:latest
+    container_name: ctciber
+    env_file:
+      - ./.env
+    ports:
+      - "2223:22"
+    volumes:
+      - ./logs:/root/logs
+    privileged: true
+    networks:
+      netciber:
+        ipv4_address: ${IP}
+
+networks:
+  netciber:
+    ipam:
+      config:
+        - subnet: ${SUBNET}

@@ -1,0 +1,26 @@
+services:
+  apache:
+    build:
+      context: ${CONTEXTO}
+      dockerfile: ./dockerfiles/apache/Dockerfile
+      args:
+        - RUTA=dockerfiles/apache
+    image: rocigb/apache:latest
+    container_name: ctapache
+    env_file:
+      - ./.env
+    ports:
+      - "8082:80"
+      - "2225:22"
+    volumes:
+      - ./logs:/root/logs
+      - ../web:/var/www/html
+    privileged: true
+    networks:
+      netapache:
+        ipv4_address: ${IP}
+networks:
+  netapache:
+    ipam:
+      config:
+        - subnet: ${SUBNET}
