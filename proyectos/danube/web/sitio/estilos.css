@@ -1,99 +1,178 @@
 :root {
-    --agua: #E8EFEE;
-    --tinta: #172A2E;
-    --suave: #4A5F62;
-    --e1: #CFDCD8;
-    --e2: #A9C2BC;
-    --e3: #7FA39B;
-    --e4: #4F7C74;
-    --e5: #24504B;
-    --claro: #F2F6F5;
-    --arena: #C7862F;
-    --error: #A33B2B;
-    --margen: clamp(1.25rem, 5vw, 4rem);
+    --washi: #FBF8F2;
+    --ai: #2E3A59;          /* indigo japones: el texto */
+    --ai-suave: #5B6680;
+    --sakura: #F2B8AE;      /* rojo pastel */
+    --sakura-claro: #F8DAD4;
+    --yamabuki: #F6E2A4;    /* amarillo pastel */
+    --yamabuki-claro: #FBF0CF;
+    --sora: #B7D0E6;        /* azul cielo pastel */
+    --sora-claro: #DCE8F3;
+    --error: #B0413E;
+    --margen: clamp(1.25rem, 5vw, 4.5rem);
 }
+
 * { box-sizing: border-box; }
+
 body {
     margin: 0;
-    background: var(--agua);
-    color: var(--tinta);
-    font-family: "Archivo", system-ui, sans-serif;
+    background: var(--washi);
+    color: var(--ai);
+    font-family: "Zen Kaku Gothic New", system-ui, sans-serif;
     font-size: 1.0625rem;
-    line-height: 1.55;
+    line-height: 1.7;
 }
-a { color: inherit; text-underline-offset: 0.2em; }
+
+a { color: inherit; text-underline-offset: 0.25em; text-decoration-thickness: 1px; }
 a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
-    outline: 3px solid var(--arena);
+    outline: 3px solid var(--sakura);
     outline-offset: 3px;
 }
-.cabecera { display: flex; justify-content: space-between; align-items: baseline; padding: 1.25rem var(--margen); }
-.marca { font-weight: 600; text-decoration: none; }
-.cabecera nav { display: flex; gap: 1.5rem; }
-.portada { padding: clamp(3rem, 10vw, 7rem) var(--margen) 2.5rem; }
+
+.cabecera {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 1.5rem var(--margen);
+}
+.marca { font-weight: 500; text-decoration: none; letter-spacing: 0.02em; }
+.cabecera nav { display: flex; gap: 1.75rem; }
+
+/* Portada: texto a la izquierda, sol sobre el agua a la derecha */
+.portada {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: center;
+    gap: 2rem;
+    padding: clamp(2.5rem, 7vw, 5rem) var(--margen) 2rem;
+}
 h1 {
     margin: 0;
-    font-size: clamp(3.25rem, 12vw, 9.5rem);
-    font-weight: 800;
-    font-variation-settings: "wdth" 125;
-    line-height: 0.9;
-    letter-spacing: -0.03em;
+    font-family: "Shippori Mincho", serif;
+    font-weight: 700;
+    font-size: clamp(3rem, 9vw, 7rem);
+    line-height: 1;
+    letter-spacing: 0.01em;
 }
-.entrada { max-width: 36ch; margin: 1.5rem 0 0; font-size: clamp(1.15rem, 2.2vw, 1.45rem); color: var(--suave); }
-.estratos { padding: 0 0 4rem; }
-.aviso { margin: 0 var(--margen) 1rem; font-size: 1rem; font-weight: 500; color: var(--suave); }
-.pila { list-style: none; margin: 0; padding: 0; }
+.entrada {
+    max-width: 34ch;
+    margin: 1.75rem 0 0;
+    font-size: clamp(1.1rem, 2vw, 1.3rem);
+    color: var(--ai-suave);
+    line-height: 1.8;
+}
+.paisaje { width: 100%; max-width: 30rem; justify-self: end; }
+.sol { fill: var(--sakura); }
+.luna { fill: var(--yamabuki); }
+.agua line { stroke: var(--sora); stroke-width: 7; stroke-linecap: round; }
+
+/* el unico movimiento: el sol sale despacio al cargar */
+@media (prefers-reduced-motion: no-preference) {
+    .sol { animation: amanecer 1.6s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+}
+@keyframes amanecer {
+    from { transform: translateY(40px); opacity: 0; }
+    to { transform: none; opacity: 1; }
+}
+
+/* franja de olas seigaiha (patron tradicional japones) */
+.olas {
+    height: 56px;
+    background-color: var(--sora-claro);
+    background-image:
+        radial-gradient(circle at 100% 150%, var(--sora-claro) 24%, var(--washi) 24%, var(--washi) 28%, var(--sora-claro) 28%, var(--sora-claro) 36%, var(--washi) 36%, var(--washi) 40%, transparent 40%, transparent),
+        radial-gradient(circle at 0 150%, var(--sora-claro) 24%, var(--washi) 24%, var(--washi) 28%, var(--sora-claro) 28%, var(--sora-claro) 36%, var(--washi) 36%, var(--washi) 40%, transparent 40%, transparent),
+        radial-gradient(circle at 50% 100%, var(--washi) 10%, var(--sora-claro) 10%, var(--sora-claro) 23%, var(--washi) 23%, var(--washi) 30%, var(--sora-claro) 30%, var(--sora-claro) 43%, var(--washi) 43%, var(--washi) 50%, var(--sora-claro) 50%, var(--sora-claro) 63%, var(--washi) 63%, var(--washi) 71%, transparent 71%, transparent),
+        radial-gradient(circle at 100% 50%, var(--washi) 5%, var(--sora-claro) 5%, var(--sora-claro) 15%, var(--washi) 15%, var(--washi) 20%, var(--sora-claro) 20%, var(--sora-claro) 29%, var(--washi) 29%, var(--washi) 34%, var(--sora-claro) 34%, var(--sora-claro) 44%, var(--washi) 44%, var(--washi) 49%, transparent 49%, transparent),
+        radial-gradient(circle at 0 50%, var(--washi) 5%, var(--sora-claro) 5%, var(--sora-claro) 15%, var(--washi) 15%, var(--washi) 20%, var(--sora-claro) 20%, var(--sora-claro) 29%, var(--washi) 29%, var(--washi) 34%, var(--sora-claro) 34%, var(--sora-claro) 44%, var(--washi) 44%, var(--washi) 49%, transparent 49%, transparent);
+    background-size: 56px 28px;
+}
+
+/* Estratos: la pila de capas, de la web (arriba) a la base (abajo) */
+.estratos { padding: 3rem 0 4rem; }
+.aviso {
+    margin: 0 var(--margen) 1rem;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--ai-suave);
+}
+.pila { list-style: none; margin: 0 var(--margen); padding: 0; }
 .estrato {
     display: grid;
-    grid-template-columns: minmax(9rem, 14rem) 1fr auto;
+    grid-template-columns: minmax(9rem, 13rem) 1fr auto;
     gap: 0.5rem 2rem;
     align-items: baseline;
-    padding: var(--alto) var(--margen);
-    transform-origin: bottom;
+    padding: var(--alto) 1.5rem;
 }
-.estrato .nombre { font-weight: 700; font-variation-settings: "wdth" 112; font-size: 1.2rem; }
+.estrato .nombre { font-family: "Shippori Mincho", serif; font-weight: 700; font-size: 1.2rem; }
 .estrato .que { max-width: 60ch; }
-.estrato .imagen { font-size: 0.95rem; opacity: 0.8; }
-.e1 { background: var(--e1); --alto: 1.1rem; }
-.e2 { background: var(--e2); --alto: 1.4rem; }
-.e3 { background: var(--e3); --alto: 1.6rem; }
-.e4 { background: var(--e4); --alto: 1.9rem; color: var(--claro); }
-.e5 { background: var(--e5); --alto: 2.3rem; color: var(--claro); }
-@media (prefers-reduced-motion: no-preference) {
-    .estrato { animation: depositar 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
-    .e5 { animation-delay: 0.05s; }
-    .e4 { animation-delay: 0.2s; }
-    .e3 { animation-delay: 0.35s; }
-    .e2 { animation-delay: 0.5s; }
-    .e1 { animation-delay: 0.65s; }
-}
-@keyframes depositar {
-    from { opacity: 0; transform: translateY(-1.5rem) scaleY(0.6); }
-    to { opacity: 1; transform: none; }
-}
+.estrato .imagen { font-size: 0.9rem; opacity: 0.75; }
+.e1 { background: var(--yamabuki-claro); --alto: 1rem; }
+.e2 { background: var(--yamabuki); --alto: 1.2rem; }
+.e3 { background: var(--sakura-claro); --alto: 1.4rem; }
+.e4 { background: var(--sora); --alto: 1.6rem; }
+.e5 { background: var(--ai); --alto: 1.9rem; color: var(--washi); }
+
 .proyecto, .contacto {
     display: grid;
-    grid-template-columns: minmax(9rem, 14rem) minmax(0, 38rem);
+    grid-template-columns: minmax(9rem, 13rem) minmax(0, 38rem);
     gap: 1rem 2rem;
     padding: 3rem var(--margen);
 }
-h2 { margin: 0; font-size: 1.6rem; font-weight: 800; font-variation-settings: "wdth" 118; line-height: 1.1; }
+.contacto { border-top: 1px solid var(--sora); }
+h2 {
+    margin: 0;
+    font-family: "Shippori Mincho", serif;
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
 .texto p { margin: 0 0 1rem; }
-code { font-size: 0.95em; background: var(--e1); padding: 0.05em 0.3em; }
+code { font-size: 0.92em; background: var(--yamabuki-claro); padding: 0.05em 0.35em; }
+
 form { display: grid; gap: 0.35rem; }
-label { font-weight: 600; margin-top: 0.75rem; }
-input, textarea { font: inherit; color: var(--tinta); background: #fff; border: 2px solid var(--e3); padding: 0.65rem 0.75rem; }
+label { font-weight: 500; margin-top: 0.75rem; }
+input, textarea {
+    font: inherit;
+    color: var(--ai);
+    background: #fff;
+    border: 1.5px solid var(--sora);
+    border-radius: 3px;
+    padding: 0.65rem 0.8rem;
+}
+input:focus, textarea:focus { border-color: var(--ai); }
 textarea { resize: vertical; }
 button {
-    justify-self: start; margin-top: 1.25rem; font: inherit; font-weight: 700;
-    color: var(--tinta); background: var(--arena); border: 0; padding: 0.8rem 1.4rem; cursor: pointer;
+    justify-self: start;
+    margin-top: 1.25rem;
+    font: inherit;
+    font-weight: 700;
+    color: var(--ai);
+    background: var(--sakura);
+    border: 0;
+    border-radius: 3px;
+    padding: 0.8rem 1.6rem;
+    cursor: pointer;
 }
+button:hover { background: #ECA79C; }
 button:disabled { opacity: 0.6; cursor: wait; }
-.estado { min-height: 1.6em; margin: 0.5rem 0 0; font-weight: 600; }
-.estado.ok { color: var(--e5); }
+.estado { min-height: 1.6em; margin: 0.5rem 0 0; font-weight: 500; }
+.estado.ok { color: var(--ai); }
 .estado.mal { color: var(--error); }
-.pie { padding: 2rem var(--margen); background: var(--e5); color: var(--claro); font-size: 0.95rem; }
+
+.pie {
+    padding: 2rem var(--margen);
+    background: var(--ai);
+    color: var(--washi);
+    font-size: 0.95rem;
+}
 .pie p { margin: 0; }
-@media (max-width: 720px) {
+
+@media (max-width: 760px) {
+    .portada { grid-template-columns: 1fr; }
+    .paisaje { justify-self: start; max-width: 18rem; }
     .estrato, .proyecto, .contacto { grid-template-columns: 1fr; }
     .estrato { gap: 0.15rem; }
+    .pila { margin: 0; }
 }

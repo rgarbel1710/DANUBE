@@ -6,7 +6,7 @@
     <title>Rocío García · Administración de sistemas</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
@@ -20,9 +20,23 @@
 
     <main>
         <section class="portada">
-            <h1>Rocío García</h1>
-            <p class="entrada">Estudio Administración de Sistemas (ASIR). Monto servidores por capas: cada una se apoya en la de abajo y añade solo lo suyo.</p>
+            <div class="portada-texto">
+                <h1>Rocío García</h1>
+                <p class="entrada">Estudio Administración de Sistemas (ASIR). Monto servidores por capas: cada una se apoya en la de abajo y añade solo lo suyo.</p>
+            </div>
+            <svg class="paisaje" viewBox="0 0 400 300" role="img" aria-label="Sol rojo pastel sobre agua en calma">
+                <circle class="luna" cx="78" cy="62" r="16" />
+                <defs><clipPath id="horizonte"><rect x="0" y="0" width="400" height="236" /></clipPath></defs>
+                <circle class="sol" cx="232" cy="160" r="108" clip-path="url(#horizonte)" />
+                <g class="agua">
+                    <line x1="70" y1="236" x2="360" y2="236" />
+                    <line x1="120" y1="256" x2="330" y2="256" />
+                    <line x1="170" y1="276" x2="300" y2="276" />
+                </g>
+            </svg>
         </section>
+
+        <div class="olas" aria-hidden="true"></div>
 
         <section class="estratos" aria-labelledby="titulo-estratos">
             <h2 id="titulo-estratos" class="aviso">Esta página funciona sobre estas capas</h2>
