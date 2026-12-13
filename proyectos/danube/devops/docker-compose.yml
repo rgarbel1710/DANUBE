@@ -10,6 +10,7 @@ services:
       - ./.env
     environment:
       - PUERTOS=22 5432
+      - RED_PERMITIDA=172.31.20.0/24
     volumes:
       - ./logs:/root/logs
       - pgdata:/var/lib/postgresql/data
@@ -29,6 +30,7 @@ services:
       - ./.env
     environment:
       - PUERTOS=22 3000
+      - RED_PERMITIDA=172.31.10.0/24
     volumes:
       - ./logs:/root/logs
     privileged: true
