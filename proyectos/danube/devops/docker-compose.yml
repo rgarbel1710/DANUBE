@@ -41,6 +41,28 @@ services:
       backend:
         ipv4_address: 172.31.20.10
 
+  web:
+    build:
+      context: ${CONTEXTO}
+      dockerfile: ./proyectos/danube/web/Dockerfile
+    image: rocigb/danube-web:latest
+    container_name: ctweb
+    env_file:
+      - ./.env
+    environment:
+      - PUERTOS=22 80
+    ports:
+      - "8080:80"
+    volumes:
+      - ./logs:/root/logs
+    privileged: true
+    restart: unless-stopped
+    depends_on:
+      - api
+    networks:
+      frontend:
+        ipv4_address: 172.31.10.20
+
 networks:
   frontend:
     ipam:

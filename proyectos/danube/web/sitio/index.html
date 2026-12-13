@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Rocío García · Administración de sistemas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+    <header class="cabecera">
+        <a class="marca" href="#">rgarbel1710</a>
+        <nav>
+            <a href="https://github.com/rgarbel1710">GitHub</a>
+            <a href="#contacto">Contacto</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="portada">
+            <h1>Rocío García</h1>
+            <p class="entrada">Estudio Administración de Sistemas (ASIR). Monto servidores por capas: cada una se apoya en la de abajo y añade solo lo suyo.</p>
+        </section>
+
+        <section class="estratos" aria-labelledby="titulo-estratos">
+            <h2 id="titulo-estratos" class="aviso">Esta página funciona sobre estas capas</h2>
+            <ol class="pila">
+                <li class="estrato e1">
+                    <span class="nombre">Esta web</span>
+                    <span class="que">nginx sirve el portfolio y pasa los mensajes a la API</span>
+                    <span class="imagen">rocigb/danube-web</span>
+                </li>
+                <li class="estrato e2">
+                    <span class="nombre">API</span>
+                    <span class="que">Node.js comprueba el formulario y lo guarda</span>
+                    <span class="imagen">rocigb/api</span>
+                </li>
+                <li class="estrato e3">
+                    <span class="nombre">Base de datos</span>
+                    <span class="que">PostgreSQL guarda los mensajes, sin ningún puerto abierto a Internet</span>
+                    <span class="imagen">rocigb/postgres</span>
+                </li>
+                <li class="estrato e4">
+                    <span class="nombre">Ciberseguridad</span>
+                    <span class="que">Cortafuegos ufw: solo los puertos necesarios, y un aviso si se abre otro</span>
+                    <span class="imagen">rocigb/ciberseguridad</span>
+                </li>
+                <li class="estrato e5">
+                    <span class="nombre">Base</span>
+                    <span class="que">Ubuntu con usuario, sudo y SSH</span>
+                    <span class="imagen">rocigb/ubuntubase</span>
+                </li>
+            </ol>
+        </section>
+
+        <section class="proyecto">
+            <h2>DANUBE</h2>
+            <div class="texto">
+                <p>DANUBE es el proyecto que mantiene viva esta página. Cada capa es una imagen Docker propia, publicada en Docker Hub, y cada servicio va en su contenedor.</p>
+                <p>La base de datos solo es accesible desde la API, en una red interna sin salida. Cuando hago <code>git push</code>, las imágenes se reconstruyen y el servidor se actualiza solo.</p>
+                <p><a href="https://github.com/rgarbel1710/DANUBE">Ver el código en GitHub</a></p>
+            </div>
+        </section>
+
+        <section class="contacto" id="contacto">
+            <h2>Escríbeme</h2>
+            <form id="formulario" novalidate>
+                <label for="nombre">Nombre</label>
+                <input id="nombre" name="nombre" type="text" maxlength="100" autocomplete="name" required>
+
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" maxlength="200" autocomplete="email" required>
+
+                <label for="mensaje">Mensaje</label>
+                <textarea id="mensaje" name="mensaje" rows="5" maxlength="2000" required></textarea>
+
+                <button type="submit">Enviar mensaje</button>
+                <p id="estado" class="estado" role="status" aria-live="polite"></p>
+            </form>
+        </section>
+    </main>
+
+    <footer class="pie">
+        <p>Servido desde un contenedor Docker en mi servidor.</p>
+    </footer>
+
+    <script src="contacto.js"></script>
+</body>
+</html>
