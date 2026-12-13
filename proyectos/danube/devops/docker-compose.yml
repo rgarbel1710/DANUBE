@@ -19,7 +19,33 @@ services:
       backend:
         ipv4_address: 172.31.20.20
 
+  api:
+    build:
+      context: ${CONTEXTO}
+      dockerfile: ./dockerfiles/api/Dockerfile
+    image: rocigb/api:latest
+    container_name: ctapi
+    env_file:
+      - ./.env
+    environment:
+      - PUERTOS=22 3000
+    volumes:
+      - ./logs:/root/logs
+    privileged: true
+    restart: unless-stopped
+    depends_on:
+      - db
+    networks:
+      frontend:
+        ipv4_address: 172.31.10.10
+      backend:
+        ipv4_address: 172.31.20.10
+
 networks:
+  frontend:
+    ipam:
+      config:
+        - subnet: 172.31.10.0/24
   backend:
     internal: true
     ipam:
