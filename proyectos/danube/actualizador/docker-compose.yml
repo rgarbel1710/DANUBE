@@ -1,0 +1,12 @@
+name: roci-watchtower
+services:
+  watchtower:
+    image: containrrr/watchtower
+    container_name: ctwatchtower
+    environment:
+      - DOCKER_API_VERSION=1.44
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    # cada 60 segundos mira SOLO ctweb y ctapi (no toca contenedores de otros)
+    command: --interval 60 --cleanup ctweb ctapi
+    restart: unless-stopped
